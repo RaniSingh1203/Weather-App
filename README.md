@@ -1,60 +1,105 @@
-# Nuxt Starter Template
+# 🌦 Nuxt Weather App
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+A modern **Weather Dashboard** built with **Nuxt 3** and **Nuxt UI** that shows real-time weather using your **current GPS location**. The app displays current weather, hourly forecast, and a 5-day forecast with dynamic backgrounds based on weather conditions.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+---
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## 🚀 Features
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
+* 📍 **Auto Location (GPS)** using browser geolocation
+* 🌡 **Current Temperature**
+* ⏱ **Hourly Forecast (Next 24 Hours)**
+* 📅 **5-Day Weather Forecast**
+* 💧 **Humidity**
+* 🌧 **Rain Probability**
+* 🌤 **Weather Icons**
+* 🌙 **Dynamic Background (Day / Night / Rain / Clouds)**
+* ⏰ **Live Current Time**
+* 📱 **Responsive UI**
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
+---
 
-## Quick Start
+## 🛠 Tech Stack
 
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
-```
+* **Nuxt 3**
+* **Nuxt UI**
+* **Vue 3 Composition API**
+* **OpenWeather API**
+* **TailwindCSS**
 
-## Deploy your own
+---
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
+## 📦 Installation
 
-## Setup
-
-Make sure to install the dependencies:
-
-```bash
-pnpm install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Clone the repository:
 
 ```bash
-pnpm dev
+git clone https://github.com/yourusername/nuxt-weather-app.git
 ```
 
-## Production
-
-Build the application for production:
+Go to the project folder:
 
 ```bash
-pnpm build
+cd nuxt-weather-app
 ```
 
-Locally preview production build:
+Install dependencies:
 
 ```bash
-pnpm preview
+npm install
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Open in browser:
+
+```
+http://localhost:3000
+```
+
+---
+
+
+## 📊 Weather Data Used
+
+The app fetches weather data from the **OpenWeather API**:
+
+* Current Weather API
+* 5 Day / 3 Hour Forecast API
+
+---
+
+
+
+## 🌍 Example UI
+
+The app displays:
+
+* Current city weather
+* Weather icon
+* Temperature
+* Hourly forecast cards
+* 5-day forecast
+* Dynamic background depending on weather
+
+---
+
+
+## 🔮 Future Improvements
+
+* 🌤 City search
+* 📊 Temperature charts
+* 🌧 Animated weather backgrounds
+* 🌍 Multiple saved cities
+* 📱 PWA support
+
+---
+
+
+
+Your Name
+GitHub: https://github.com/yourusername
