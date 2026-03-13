@@ -6,6 +6,16 @@ const hourlyForecast = ref([])
 
 const apiKey = "84689871da83ca0fc00b11228f8c2032"
 
+const currentTime = ref("")
+
+const updateTime = () => {
+  currentTime.value = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  })
+}
 const getLocationWeather = () => {
   navigator.geolocation.getCurrentPosition(async (pos) => {
 
@@ -30,22 +40,56 @@ const getLocationWeather = () => {
 
   })
 }
+const weatherBackground = computed(() => {
+  if (!weather.value) return ""
 
+  const condition = weather.value.weather[0].main
+  const now = Date.now() / 1000
+
+  const isNight =
+    now < weather.value.sys.sunrise ||
+    now > weather.value.sys.sunset
+
+  if (condition === "Rain") {
+    return "bg-gradient-to-br from-gray-600 to-blue-800 text-white"
+  }
+
+  if (condition === "Clouds") {
+    return "bg-gradient-to-br from-gray-300 to-gray-500"
+  }
+
+  if (condition === "Clear" && isNight) {
+    return "bg-gradient-to-br from-indigo-900 to-black text-white"
+  }
+
+  if (condition === "Clear") {
+    return "bg-gradient-to-br from-yellow-200/50 to-red-200/60"
+  }
+
+  return "bg-gray-200"
+})
 onMounted(() => {
   getLocationWeather()
+   updateTime()
+  setInterval(updateTime, 1000)
 })
 
 </script>
 
 <template>
   <UContainer class="py-20 bg-gradient-to-br from-blue-100 via-indigo-200 to-gray-600
-    dark:from-blue-400/50 dark:via-indigo-400 dark:to-grey">
-
-    <UCard v-if="weather" class="text-center">
+    dark:from-blue-200 dark:via-indigo-400/50 dark:to-grey-900">
+<UCard
+  v-if="weather"
+  :class="`text-center transition-all duration-500 ${weatherBackground}`"
+>
 
       <h1 class="text-3xl font-bold">
         {{ weather.name }}
       </h1>
+      <p class="text-sm opacity-70">
+  {{ currentTime }}
+</p>
 
       <img
         :src="`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`"
